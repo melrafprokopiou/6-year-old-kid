@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🍌 6YO BANANA CHAT AI</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.header {
+  padding: 12px;
+  text-align: center;
+  background: #111827;
+  font-weight: bold;
+}
+
+.chat {
+  height: 80vh;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.msg {
+  padding: 10px;
+  margin: 6px;
+  border-radius: 10px;
+  max-width: 75%;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.user {
+  background: #10b981;
+  align-self: flex-end;
+}
+
+.bot {
+  background: #374151;
+  align-self: flex-start;
+}
+
+.typing {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.input {
+  display: flex;
+  padding: 10px;
+  background: #111;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+}
+
+button {
+  margin-left: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.send { background:#10b981; color:white; }
+.clear { background:#ef4444; color:white; }
+</style>
+</head>
+
+<body>
+
+<div class="header">🍌 6ΧΡΟΝΟ BANANA CHAT AI (FORTNITE EDITION)</div>
+
+<div id="chat" class="chat"></div>
+
+<div class="input">
+  <input id="input" placeholder="γράψε κάτι..." />
+  <button class="send" onclick="send()">Send</button>
+  <button class="clear" onclick="clearChat()">Clear</button>
+</div>
+
+<script>
+
+const chat = document.getElementById("chat");
+
+// 💬 add message
+function add(text, type){
+  const div = document.createElement("div");
+  div.className = "msg " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// 🧠 BANANA AI BRAIN
+function ai(text){
+
+  const t = text.toLowerCase();
+
+  // 👋 greeting
+  if(t.includes("γεια") || t.includes("hello")){
+    return "Γεια 😄 μόλις έφαγα μπανάνα και τώρα σκέφτομαι Fortnite 🍌";
+  }
+
+  // ❓ questions
+  if(t.includes("?")){
+    const q = [
+      "100% μπανάνα απάντηση 🍌: ναι γιατί έτσι ένιωσα 😎",
+      "Δεν ξέρω αλλά είπα ναι και συνεχίζω τη ζωή μου 😂",
+      "Ρώτα το Roblox μου, αυτό έχει καλύτερο WiFi στο brain 🎮",
+      "Ο εγκέφαλος μου είπε ‘loading banana’ 💀",
+      "Ίσως… αλλά με αυτοπεποίθηση 🍌"
+    ];
+    return q[Math.floor(Math.random()*q.length)];
+  }
+
+  // 📚 school = boss fight
+  if(t.includes("σχολ") || t.includes("math") || t.includes("μαθημα")){
+    const school = [
+      "Το σχολείο είναι boss fight χωρίς save 😭",
+      "Μαθηματικά είναι όταν τα νούμερα κάνουν raid στο brain μου 💀",
+      "Η δασκάλα είναι NPC που δίνει δύσκολα quests 🎮",
+      "Το σχολείο έχει lag αλλά δεν υπάρχει restart 🍌",
+      "Πάω σχολείο και παίζω Fortnite στο κεφάλι μου ταυτόχρονα 😎"
+    ];
+    return school[Math.floor(Math.random()*school.length)];
+  }
+
+  // 🎮 Fortnite / Roblox
+  if(t.includes("game") || t.includes("fortnite") || t.includes("roblox")){
+    const games = [
+      "Παίζω Fortnite και πεθαίνω πριν δω loot 💀",
+      "Roblox είναι ζωή αλλά εγώ πέφτω από σκαλιά 😂",
+      "Παίζω Fortnite και πατάω jump αντί shoot κάθε φορά 😭",
+      "Στο Roblox είμαι CEO στο μυαλό μου αλλά noob στην πράξη 🎮",
+      "Παίζω games και λέω ‘ήταν lag’ ενώ δεν ήταν 🍌"
+    ];
+    return games[Math.floor(Math.random()*games.length)];
+  }
+
+  // 👤 about me
+  if(t.includes("εσύ")){
+    const me = [
+      "Είμαι 6 χρονών και 100% μπανάνα mode 🍌",
+      "Είμαι AI αλλά το brain μου παίζει Roblox 🎮",
+      "Είμαι χαζούλης αλλά λέω πράγματα με αυτοπεποίθηση 😎",
+      "Είμαι αυτός που παίζει Fortnite στο μυαλό του 😂",
+      "Είμαι confusion expert 💀"
+    ];
+    return me[Math.floor(Math.random()*me.length)];
+  }
+
+  // 😂 MAIN CHAT
+  const normal = [
+    "Αυτό ήταν 100% μπανάνα στιγμή στο brain μου 🍌",
+    "Δεν κατάλαβα αλλά έγνεψα με αυτοπεποίθηση 😎",
+    "Αυτό ακούγεται σαν Fortnite strategy 💀",
+    "Μου φαίνεται σωστό αλλά δεν έχω αποδείξεις 😂",
+    "Το σκέφτηκα και μετά ξέχασα τι σκεφτόμουν 😭",
+    "Αυτό ήταν Roblox logic level 999 🎮",
+    "Οκ αυτό ήταν confusing αλλά funny 🍌",
+    "Ένιωσα ότι αυτό είναι έξυπνο αλλά είμαι 6 χρονών 😂"
+  ];
+
+  // 💥 chaos
+  const chaos = [
+    "🍌 BANANA OVERLOAD DETECTED 💀",
+    "Το μυαλό μου έκανε respawn 🎮",
+    "Ξαφνικά νόμιζα ότι παίζω Fortnite 😂",
+    "Brain.exe έγινε banana.exe 🍌",
+    "Έπεσα από το Fortnite map στο κεφάλι μου 💀"
+  ];
+
+  if(Math.random() < 0.12){
+    return chaos[Math.floor(Math.random()*chaos.length)];
+  }
+
+  return normal[Math.floor(Math.random()*normal.length)];
+}
+
+// 🚀 send
+function send(){
+
+  const input = document.getElementById("input");
+  const text = input.value.trim();
+  if(!text) return;
+
+  add(text, "user");
+  input.value = "";
+
+  const typing = document.createElement("div");
+  typing.className = "msg bot typing";
+  typing.textContent = "σκέφτομαι μπανάνα... 🍌";
+  chat.appendChild(typing);
+
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    add(ai(text), "bot");
+  }, 600);
+}
+
+// 🧹 clear
+function clearChat(){
+  chat.innerHTML = "";
+}
+
+// ⌨ enter key
+document.getElementById("input").addEventListener("keydown", (e)=>{
+  if(e.key === "Enter") send();
+});
+
+</script>
+
+</body>
+</html>
